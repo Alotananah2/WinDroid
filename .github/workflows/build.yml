@@ -26,7 +26,8 @@ jobs:
           VERSION=$(grep -oP 'versionName "\K[^"]+' app/build.gradle)
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           cp app/build/outputs/apk/debug/app-debug.apk "WinDroid-$VERSION.apk"
-          "$ANDROID_HOME"/build-tools/35*/aapt2 dump badging "WinDroid-$VERSION.apk" | grep -E "^package|launchable|native-code"
+          AAPT=$(ls -d "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
+          "$AAPT" dump badging "WinDroid-$VERSION.apk" | grep -E "^package|launchable|native-code"
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}

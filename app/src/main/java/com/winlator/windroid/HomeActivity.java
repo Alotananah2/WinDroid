@@ -67,7 +67,12 @@ public class HomeActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         AppUtils.hideSystemUI(this);
         preferences = PreferenceManager.getDefaultSharedPreferences(this);
-        if (!preferences.contains("move_cursor_to_touchpoint")) preferences.edit().putBoolean("move_cursor_to_touchpoint", true).apply();
+        if (!preferences.contains("move_cursor_to_touchpoint")) {
+            preferences.edit()
+                .putBoolean("move_cursor_to_touchpoint", true)
+                .putBoolean("capture_pointer_on_external_mouse", false)
+                .apply();
+        }
         setContentView(createContent());
     }
 

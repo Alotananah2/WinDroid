@@ -254,6 +254,11 @@ public class DesktopShell extends FrameLayout implements WindowManager.OnWindowM
         keyboard.hideSoftInputFromWindow(getWindowToken(), 0);
     }
 
+    /** While the search box is in use, keys belong to it and not to the Windows program behind it. */
+    public boolean isTyping() {
+        return startMenu.getVisibility() == VISIBLE && search.hasFocus();
+    }
+
     /** Returns true when the shell used the Back press itself. */
     public boolean onBackPressed() {
         if (startMenu.getVisibility() == VISIBLE) closeStartMenu();
